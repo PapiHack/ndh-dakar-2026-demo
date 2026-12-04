@@ -1,0 +1,23 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: disallow-cluster-admin-binding
+spec:
+  validationFailureAction: Enforce
+  rules:
+    - name: block-cluster-admin-for-sa
+      match:
+        any:
+          - resources:
+              kinds: ["ClusterRoleBinding"]
+      validate:
+        message: "Binding a ServiceAccount to cluster-admin is not allowed."
+        deny:
+          conditions:
+            all:
+              - key: "{{ request.object.roleRef.name }}"
+                operator: Equals
+                value: "cluster-admin"
+              - key: "{{ request.object.subjects[0].kind }}"
+                operator: Equals
+                value: "ServiceAccount"

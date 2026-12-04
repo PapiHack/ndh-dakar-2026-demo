@@ -1,0 +1,33 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: webapp-sa
+  namespace: demo-hardened
+
+---
+
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: webapp-reader
+  namespace: demo-hardened
+rules:
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    verbs: ["get", "list"]
+
+---
+
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: webapp-sa-reader
+  namespace: demo-hardened
+subjects:
+  - kind: ServiceAccount
+    name: webapp-sa
+    namespace: demo-hardened
+roleRef:
+  kind: Role
+  name: webapp-reader
+  apiGroup: rbac.authorization.k8s.io
