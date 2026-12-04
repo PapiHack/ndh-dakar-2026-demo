@@ -1,6 +1,6 @@
 # NDH Dakar 2026
 
-This repository contains the presentation materials for my NDH Dakar 2026 talk.
+This repository contains the presentation materials for my NDH Dakar 2026 talk: "Hacking Kubernetes To Secure It, From a compromised pod to cluster-admin -- and how to stop it.".
 
 ## Project contents
 
